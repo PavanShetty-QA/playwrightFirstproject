@@ -7,7 +7,7 @@ test('Open Google homepage', async ({ page }) => {
   // Assert page title contains "Google"
   await expect(page).toHaveTitle(/Google/);
 
-  await page.getByRole("combobox").type("naukari",{delay:150})
+  await page.getByRole("combobox").type("facebook",{delay:150})
   await page.keyboard.press('Enter')
 
   
