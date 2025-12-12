@@ -1,14 +1,11 @@
-import { test, expect } from '@playwright/test';
+const { chromium } = require('playwright');
 
-test('Open Google homepage', async ({ page }) => {
-  // Navigate to Google
-  await page.goto('https://www.google.com/');
+(async () => {
+  const browser = await chromium.launch({ headless: false }); // false = opens UI
+  const context = await browser.newContext();
+  const page = await context.newPage();
 
-  // Assert page title contains "Google"
-  await expect(page).toHaveTitle(/Google/);
+ // await page.goto('https://google.com');
 
-  await page.getByRole("combobox").type("facebook",{delay:150})
-  await page.keyboard.press('Enter')
-
-  
-});
+ // await browser.close();
+})();

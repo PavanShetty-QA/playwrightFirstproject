@@ -18,7 +18,11 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'Chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'] ,
+        viewport:{width:1280,height:720},
+        screenshot: "on"
+
+      },
     },
     {
       name: 'Firefox',
