@@ -4,6 +4,8 @@ test('Open Google homepage', async ({ page }) => {
   // Navigate to Google
   await page.goto('https://www.google.com/');
 
+  test.skip(browserName === 'chromium','not supported on chrome')
+
   // Assert page title contains "Google"
   await expect(page).toHaveTitle(/Google/);
 

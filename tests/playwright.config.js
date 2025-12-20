@@ -2,7 +2,7 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './tests',           // Folder where test scripts are stored
+  testDir: './myTest',           // Folder where test scripts are stored
   retries: 1,                   // Retry failed tests 1 time
   timeout: 30 * 1000,           // 30 sec timeout per test
   reporter: [['html', { outputFolder: 'playwright-report' }]],
