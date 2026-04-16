@@ -12,5 +12,9 @@ test('Open Google homepage', async ({ page }) => {
   await page.getByRole("combobox").type("facebook",{delay:150})
   await page.keyboard.press('Enter')
 
+  await page.waitForLoadState
+
   
 });
+
+
