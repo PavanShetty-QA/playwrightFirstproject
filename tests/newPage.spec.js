@@ -19,5 +19,6 @@ test("dropdown",async ({page})=>{
     await page.goto("www.google.com");
 
     page.selectOption('#country','india')
+    
 
 })

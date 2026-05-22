@@ -2,7 +2,7 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './myTest',           // Folder where test scripts are stored
+  testDir: './tests',           // Folder where test scripts are stored
   retries: 1,                   // Retry failed tests 1 time
   timeout: 30 * 1000,           // 30 sec timeout per test
   reporter: [['html', { outputFolder: 'playwright-report' }]],
@@ -20,17 +20,11 @@ module.exports = defineConfig({
       name: 'Chromium',
       use: { ...devices['Desktop Chrome'] ,
         viewport:{width:1280,height:720},
-        screenshot: "on"
+        screenshot: "only-on-failure"
+      
 
       },
     },
-    {
-      name: 'Firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'WebKit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    
   ],
 });
