@@ -1,5 +1,11 @@
-allure-report
-allure-results
-node_modules
-test-results
-
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/allure-results/
+/allure-report/
+/screenshots/
+.env
+*.log

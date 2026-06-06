@@ -1,18 +1,44 @@
 {
-  "name": "playwright-pratice",
+  "name": "saucedemo-playwright-framework",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright POM automation framework for Sauce Demo",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:e2e": "playwright test tests/e2e",
+    "test:auth": "playwright test tests/auth",
+    "test:inventory": "playwright test tests/inventory",
+    "test:cart": "playwright test tests/cart",
+    "test:checkout": "playwright test tests/checkout",
+    "test:product-detail": "playwright test tests/product-detail",
+    "test:components": "playwright test tests/components",
+    "test:chromium": "playwright test --project=chromium --project=chromium-authenticated --project=chromium-e2e",
+    "test:mobile": "playwright test --project=chromium-mobile",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "keywords": [],
+  "keywords": ["playwright", "automation", "pom", "testing", "allure"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "playwright": "^1.57.0"
+    "allure-commandline": "^2.34.0",
+    "allure-playwright": "^3.2.2",
+    "dotenv": "^16.4.7",
+    "eslint": "^8.57.1",
+    "playwright": "^1.57.0",
+    "prettier": "^3.5.3"
   },
   "dependencies": {
     "@playwright/mcp": "^0.0.75"
